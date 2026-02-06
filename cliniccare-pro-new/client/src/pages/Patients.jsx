@@ -1,50 +1,45 @@
 import { useEffect, useState } from "react";
-import { getPatients } from "../services/patientService";
+import { getPatients, deletePatient } from "../services/patientService";
 
-const Patients = () => {
-    const [patients, setPatients] = useState([]);
+export default function Patients() {
+  const [patients, setPatients] = useState([]);
 
-    useEffect(() => {
-        getPatients().then((data) => {
-            console.log("API DATA 👉", data);
-            setPatients(data);
-        });
-    }, []);
+  useEffect(() => {
+    load();
+  }, []);
 
+  const load = async () => {
+    const data = await getPatients();
+    setPatients(data);
+  };
 
-    return (
-        <div style={{ padding: "20px" }}>
-            <h2>Patients</h2>
+  return (
+    <div>
+      <h2>Patients</h2>
 
-            {patients.length === 0 ? (
-                <p>No patients found</p>
-            ) : (
-                <table border="1" cellPadding="10">
-                    <thead>
-                        <tr>
-                            <th>Name</th>
-                            <th>Age</th>
-                            <th>Gender</th>
-                            <th>Phone</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        {patients
-                            .filter(p => p.name)   // 🔥 filter junk records
-                            .map((p) => (
-                                <tr key={p._id}>
-                                    <td>{p.name}</td>
-                                    <td>{p.age}</td>
-                                    <td>{p.gender}</td>
-                                    <td>{p.phone}</td>
-                                </tr>
-                            ))}
+      <table border="1">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Age</th>
+            <th>Phone</th>
+            <th>Action</th>
+          </tr>
+        </thead>
 
-                    </tbody>
-                </table>
-            )}
-        </div>
-    );
-};
-
-export default Patients;
+        <tbody>
+          {patients.map(p => (
+            <tr key={p._id}>
+              <td>{p.name}</td>
+              <td>{p.age}</td>
+              <td>{p.phone}</td>
+              <td>
+                <button onClick={() => deletePatient(p._id)}>Delete</button>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
