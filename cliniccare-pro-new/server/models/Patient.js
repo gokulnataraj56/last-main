@@ -4,7 +4,8 @@ const patientSchema = new mongoose.Schema(
   {
     name: {
       type: String,
-      required: true
+      required: true,
+      trim: true
     },
     age: {
       type: Number,
@@ -17,6 +18,9 @@ const patientSchema = new mongoose.Schema(
     phone: {
       type: String,
       required: true
+    },
+    address: {
+      type: String
     }
   },
   { timestamps: true }

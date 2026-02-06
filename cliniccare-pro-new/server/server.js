@@ -1,13 +1,20 @@
 const express = require("express");
 const connectDB = require("./config/db");
-const patientRoutes = require("./routes/patientRoutes");
 
 const app = express();
+
+// connect database
 connectDB();
 
-// 🔴 THIS LINE IS NON-NEGOTIABLE
+// middleware
 app.use(express.json());
 
-app.use("/api/patients", patientRoutes);
+// test route
+app.get("/", (req, res) => {
+  res.send("ClinicCare Backend Running");
+});
 
-app.listen(5000, () => console.log("Server running on port 5000"));
+// start server
+app.listen(5000, () => {
+  console.log("Server running on port 5000");
+});
